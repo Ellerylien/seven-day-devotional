@@ -638,12 +638,10 @@
 
   <div class="app" id="app">
     <header class="hero">
-      <div class="eyebrow">七日靈修 · 每日一頁版</div>
       <h1>在低谷中，<br>被耶穌看見</h1>
       <p>這不是要你寫出漂亮心得，也不是要求你立刻恢復信心。每天只看一件事：當人羞恥、耗盡、信不足、質問神、快熄滅、失望、失敗時，耶穌怎麼靠近他。</p>
       <div class="hero-actions">
         <button class="btn primary" id="startBtn">從今天開始</button>
-        <button class="btn" id="printBtn">列印 / 存成 PDF</button>
       </div>
     </header>
 
@@ -809,7 +807,6 @@
     const prevFloat = document.getElementById("prevFloat");
     const nextFloat = document.getElementById("nextFloat");
     const startBtn = document.getElementById("startBtn");
-    const printBtn = document.getElementById("printBtn");
 
     let current = Number(localStorage.getItem("devotional-day") || 0);
     let isAnimating = false;
@@ -1024,7 +1021,6 @@
       renderCard(0, 1);
       scrollToContentFrameTop();
     });
-    printBtn.addEventListener("click", () => window.print());
 
     renderNav();
     renderCard(current, 1);
