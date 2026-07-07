@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七日靈修｜在低谷中，被耶穌看見</title>
+  <meta name="description" content="七日靈修每日一頁版：在自我形象低落、困境與懷疑中，看見耶穌如何主動靠近人。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f2e8;
+      --paper: #fffaf0;
+      --paper-2: #f4ead9;
+      --ink: #34281e;
+      --muted: #7b6a5b;
+      --soft: #cdb79d;
+      --line: rgba(91, 66, 43, 0.16);
+      --accent: #986f48;
+      --accent-dark: #6d4c32;
+      --sage: #9aa789;
+      --rose: #c59b88;
+      --gold: #d6ae72;
+      --shadow: 0 22px 70px rgba(72, 49, 28, 0.16);
+      --radius-lg: 32px;
+      --radius-md: 22px;
+      --radius-sm: 16px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 6%, rgba(214, 174, 114, 0.24), transparent 32rem),
+        radial-gradient(circle at 92% 10%, rgba(154, 167, 137, 0.24), transparent 28rem),
+        linear-gradient(135deg, #fbf6ed 0%, #f7efe3 45%, #efe2d0 100%);
+      min-height: 100svh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.38;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.44) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.35) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent 86%);
+      z-index: 0;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 22px 16px calc(96px + var(--safe-bottom));
+    }
+
+    header.hero {
+      padding: 22px 0 16px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent-dark);
+      background: rgba(255, 250, 240, 0.55);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 4px rgba(154, 167, 137, .18);
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(32px, 9vw, 70px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.88;
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 11px 15px;
+      background: rgba(255, 250, 240, 0.72);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      font-family: inherit;
+    }
+
+    .btn.primary {
+      color: #fff8ee;
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      border-color: transparent;
+      box-shadow: 0 14px 32px rgba(109, 76, 50, .22);
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(72,49,28,.12); }
+    .btn:active { transform: translateY(0); }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      margin: 12px -16px 18px;
+      padding: 12px 16px;
+      background: linear-gradient(to bottom, rgba(248,242,232,.96), rgba(248,242,232,.76));
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(91,66,43,.08);
+    }
+
+    .day-nav {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .day-nav::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      min-width: 96px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 240, .7);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 13px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 1px;
+      transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .day-pill strong {
+      color: currentColor;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .day-pill span {
+      font-size: 12px;
+      opacity: .78;
+    }
+
+    .day-pill[aria-current="true"] {
+      color: #fffaf0;
+      background: linear-gradient(135deg, #7b5436, #aa7c51);
+      border-color: transparent;
+      box-shadow: 0 14px 28px rgba(109,76,50,.18);
+    }
+
+    .progress-panel {
+      margin: 4px 0 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 250, 240, .8);
+      border: 1px solid rgba(91,66,43,.08);
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: 14.285%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--sage), var(--gold), var(--rose));
+      transform-origin: left;
+    }
+
+    main {
+      display: grid;
+      gap: 18px;
+    }
+
+    .page-shell {
+      position: relative;
+      min-height: 560px;
+      perspective: 1200px;
+      scroll-margin-top: 88px;
+    }
+
+    .devotion-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(91, 66, 43, 0.14);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(145deg, rgba(255, 250, 240, .96), rgba(246, 236, 220, .9)),
+        var(--paper);
+      box-shadow: var(--shadow);
+      padding: 22px 16px;
+      transform-origin: 50% 22%;
+    }
+
+    .devotion-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(214,174,114,.20), transparent 18rem),
+        radial-gradient(circle at 95% 0%, rgba(154,167,137,.18), transparent 16rem),
+        linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px);
+      background-size: auto, auto, 34px 34px;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .date-badge {
+      display: inline-grid;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      color: #fffaf0;
+      background: linear-gradient(145deg, var(--accent-dark), var(--accent));
+      box-shadow: 0 14px 30px rgba(109,76,50,.18);
+    }
+
+    .date-badge span { font-size: 12px; opacity: .85; }
+    .date-badge strong { font-size: 16px; letter-spacing: .03em; }
+
+    .scripture-chip {
+      border: 1px solid var(--line);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 8px 11px;
+      background: rgba(255,255,255,.42);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .day-title {
+      margin: 0 0 12px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(28px, 8vw, 52px);
+      line-height: 1.17;
+      letter-spacing: -0.035em;
+    }
+
+    .one-line {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(152,111,72,.18);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,.48);
+      color: var(--accent-dark);
+      font-family: "Noto Serif TC", serif;
+      line-height: 1.76;
+      font-weight: 600;
+    }
+
+    .section-grid {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .small-card {
+      border: 1px solid rgba(91, 66, 43, .12);
+      border-radius: var(--radius-md);
+      background: rgba(255, 252, 246, .64);
+      padding: 15px;
+    }
+
+    .small-card h3 {
+      margin: 0 0 8px;
+      color: var(--accent-dark);
+      font-size: 15px;
+      letter-spacing: .04em;
+    }
+
+    .small-card p {
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.84;
+      font-size: 15px;
+    }
+
+    .content {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .reading-block {
+      position: relative;
+      border: 1px solid rgba(91, 66, 43, .11);
+      border-radius: 24px;
+      background: rgba(255, 253, 248, .56);
+      padding: 15px 15px 16px;
+      box-shadow: 0 10px 26px rgba(72, 49, 28, .045);
+    }
+
+    .reading-block::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 4px;
+      border-radius: 0 999px 999px 0;
+      background: linear-gradient(180deg, rgba(154,167,137,.55), rgba(214,174,114,.38));
+    }
+
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 9px;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .block-label span {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(152, 111, 72, .12);
+      letter-spacing: 0;
+      font-size: 11px;
+      color: var(--accent-dark);
+    }
+
+    .reading-block p {
+      margin: 0;
+      font-size: 15.8px;
+      line-height: 1.88;
+      letter-spacing: .006em;
+      text-align: left;
+    }
+
+    .reading-block strong {
+      font-family: "Noto Serif TC", serif;
+      color: var(--accent-dark);
+    }
+
+    .quote-box {
+      position: relative;
+      margin: 20px 0 0;
+      padding: 18px 18px 18px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(154,167,137,.18), rgba(214,174,114,.18));
+      border: 1px solid rgba(91,66,43,.12);
+      overflow: hidden;
+    }
+
+    .quote-box::before {
+      content: "“";
+      position: absolute;
+      top: -20px;
+      left: 8px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 96px;
+      color: rgba(109,76,50,.12);
+      line-height: 1;
+    }
+
+    .quote-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--accent-dark);
+    }
+
+    .quote-box p {
+      position: relative;
+      margin: 0;
+      line-height: 1.9;
+      font-family: "Noto Serif TC", serif;
+      font-weight: 600;
+      color: #4b3829;
+    }
+
+    .pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pager button {
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 240, .72);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 13px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pager button:disabled {
+      opacity: .42;
+      cursor: not-allowed;
+    }
+
+    .side-notes {
+      display: grid;
+      gap: 12px;
+    }
+
+    .note-card {
+      border: 1px solid rgba(91, 66, 43, .12);
+      border-radius: var(--radius-lg);
+      background: rgba(255,250,240,.68);
+      box-shadow: 0 18px 42px rgba(72,49,28,.08);
+      padding: 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .note-card h2 {
+      margin: 0 0 8px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 21px;
+    }
+
+    .note-card p,
+    .note-card li {
+      color: var(--muted);
+      line-height: 1.78;
+      font-size: 15px;
+    }
+
+    .note-card ul {
+      margin: 10px 0 0;
+      padding-left: 1.2em;
+    }
+
+    .floating-tools {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: calc(14px + var(--safe-bottom));
+      z-index: 20;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid rgba(91,66,43,.13);
+      border-radius: 999px;
+      background: rgba(255, 250, 240, .82);
+      box-shadow: 0 20px 55px rgba(72, 49, 28, .18);
+      backdrop-filter: blur(18px);
+    }
+
+    .round-btn {
+      border: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fffaf0;
+      color: var(--accent-dark);
+      box-shadow: inset 0 0 0 1px rgba(91,66,43,.13);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-family: inherit;
+    }
+
+    .floating-title {
+      min-width: 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .floating-title strong { color: var(--accent-dark); }
+
+    .ambient {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .leaf {
+      position: absolute;
+      width: 18px;
+      height: 26px;
+      border-radius: 70% 0 70% 0;
+      background: rgba(154, 167, 137, .22);
+      transform: rotate(35deg);
+      filter: blur(.2px);
+    }
+
+    .leaf:nth-child(1) { left: 7%; top: 19%; }
+    .leaf:nth-child(2) { right: 10%; top: 30%; background: rgba(214,174,114,.20); width: 15px; height: 23px; }
+    .leaf:nth-child(3) { left: 78%; top: 76%; background: rgba(197,155,136,.18); width: 22px; height: 32px; }
+    .leaf:nth-child(4) { left: 14%; top: 83%; width: 14px; height: 20px; }
+
+    @media (max-width: 520px) {
+      .app { padding-left: 14px; padding-right: 14px; }
+      .nav-wrap { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+      .devotion-card { border-radius: 28px; }
+      .day-title { font-size: clamp(25px, 7.4vw, 34px); line-height: 1.22; }
+      .one-line { font-size: 15px; line-height: 1.72; padding: 13px 14px; }
+      .small-card p { font-size: 14.8px; line-height: 1.78; }
+      .reading-block { padding: 14px 14px 15px 16px; border-radius: 22px; }
+      .reading-block p { font-size: 15.6px; line-height: 1.86; }
+      .quote-box p { font-size: 15.6px; line-height: 1.82; }
+      .floating-tools { left: 10px; right: 10px; }
+    }
+
+    @media (min-width: 860px) {
+      .app { padding: 38px 28px 56px; }
+      header.hero { padding: 42px 0 20px; }
+      .nav-wrap { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; top: 0; }
+      main {
+        grid-template-columns: minmax(0, 1fr) 330px;
+        align-items: start;
+      }
+      .devotion-card { padding: 36px 42px; }
+      .section-grid { grid-template-columns: 1fr 1fr; }
+      .content { max-width: 760px; }
+      .reading-block { padding: 18px 20px 19px; }
+      .reading-block p { font-size: 16.4px; line-height: 1.95; }
+      .floating-tools {
+        left: auto;
+        right: 28px;
+        width: 370px;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      body::before, .grain, .ambient, .nav-wrap, .hero-actions, .floating-tools, .pager, .side-notes { display: none !important; }
+      .app { width: 100%; padding: 0; }
+      header.hero { padding: 0 0 18px; }
+      .devotion-card { box-shadow: none; break-inside: avoid; border-radius: 0; border: 0; padding: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+  </div>
+
+  <div class="app" id="app">
+    <header class="hero">
+      <div class="eyebrow">七日靈修 · 每日一頁版</div>
+      <h1>在低谷中，<br>被耶穌看見</h1>
+      <p>這不是要你寫出漂亮心得，也不是要求你立刻恢復信心。每天只看一件事：當人羞恥、耗盡、信不足、質問神、快熄滅、失望、失敗時，耶穌怎麼靠近他。</p>
+      <div class="hero-actions">
+        <button class="btn primary" id="startBtn">從今天開始</button>
+        <button class="btn" id="printBtn">列印 / 存成 PDF</button>
+      </div>
+    </header>
+
+    <nav class="nav-wrap" aria-label="七日靈修日期切換">
+      <div class="day-nav" id="dayNav"></div>
+    </nav>
+
+    <section class="progress-panel" aria-label="閱讀進度">
+      <div class="progress-meta">
+        <span id="progressText">第 1 / 7 天</span>
+        <span>不必趕，慢慢讀</span>
+      </div>
+      <div class="bar"><span id="progressBar"></span></div>
+    </section>
+
+    <main>
+      <section class="page-shell" id="pageShell" aria-live="polite"></section>
+      <aside class="side-notes">
+        <article class="note-card intro-note">
+          <h2>使用方式</h2>
+          <p>每天讀完經文後，不急著產生答案。先停在兩個問題：耶穌在這段經文中顯出怎樣的本質？祂怎麼看這樣狀態中的我？</p>
+        </article>
+        <article class="note-card intro-note">
+          <h2>給低谷中的人</h2>
+          <ul>
+            <li>讀完沒有感覺，也可以。</li>
+            <li>不用把自己整理好才來到耶穌面前。</li>
+            <li>懷疑、疲憊、哀傷，可以被帶到祂面前。</li>
+          </ul>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <div class="floating-tools" role="group" aria-label="每日切換工具列">
+    <button class="round-btn" id="prevFloat" aria-label="前一天">‹</button>
+    <div class="floating-title" id="floatTitle"><strong>6/27</strong> 約翰福音 4</div>
+    <button class="round-btn" id="nextFloat" aria-label="下一天">›</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script>
+    const days = [
+      {
+        date: "6/27",
+        week: "六",
+        scripture: "約翰福音 4",
+        title: "被看穿，卻沒有被丟棄",
+        line: "耶穌完全知道她，卻仍然繼續與她對話；被看穿的結果不是被丟棄，而是被尋回。",
+        nature: "耶穌的本質不是遠遠審判人的神聖者，而是主動靠近、揭露真相、卻不是為了毀滅人的救主。",
+        sees: "祂看見你的混亂、羞恥與躲避，卻不只看見這些。祂看見一個仍然可以被重新對話、重新尋回、重新承接啟示的人。",
+        paragraphs: [
+          "約翰福音 4 章的撒馬利亞婦人，不只是「一個婚姻關係複雜的人」。她的處境比這更深。她是撒馬利亞人，與猶太人之間有長期宗教與族群隔閡；她是女人，在當時公共場域中與男性拉比對話並不尋常；她又在正午打水，可能暗示她並不想在人多的時間出現。換句話說，她不是站在一個有自信、有體面、有安全感的位置上遇見耶穌。她是在一種混合著羞恥、躲避、疲憊與防衛的狀態裡，被耶穌遇見。",
+          "耶穌主動經過撒馬利亞，這不是地理細節而已，而是神學動作。祂不是等這個女人先整理好自己、先恢復名聲、先弄清楚神學，才願意和她說話。祂開口的方式也很特別：「請你給我水喝。」耶穌不是先用高姿態揭露她，而是以需要者的姿態靠近她。這使她可以回應，可以說話，可以慢慢從防衛中被帶出來。",
+          "當耶穌說出「你已經有五個丈夫」時，這不是為了羞辱她，而是表明：祂知道她真正的處境。最關鍵的是，耶穌知道之後沒有撤退。人最害怕的常常不是「沒有人知道我」，而是「如果有人真的知道我，他就會離開我」。但這段經文顯示，耶穌完全知道她，卻仍然繼續與她對話，甚至向她啟示自己是彌賽亞。這代表耶穌的本質不是遠遠審判人的神聖者，而是主動靠近、揭露真相、卻不是為了毀滅人的救主。",
+          "今天可以這樣問耶穌：「耶穌，你怎麼看我？」也許我們以為祂看見的是我們混亂的關係、錯誤的選擇、不能說出口的過去、或不想被人知道的羞恥。但這章告訴我們，耶穌看見這一切，卻不只是看見這一切。祂看見的是一個可以被重新對話、重新尋回、重新承接啟示的人。祂不是等你乾淨才靠近你；祂是在你仍然混亂的時候，先坐在井旁等你。"
+        ],
+        prayer: "主啊，如果你已經知道我全部的狀況，卻仍然沒有離開我，那我今天可以不用再躲哪一件事？"
+      },
+      {
+        date: "6/28",
+        week: "日",
+        scripture: "馬可福音 5",
+        title: "從匿名的觸摸，到被稱為女兒",
+        line: "耶穌不只要給她醫治，還要給她身分；祂把匿名求助的人，重新帶回關係裡。",
+        nature: "耶穌不只解決人的問題，祂恢復人的身分；祂不滿足於讓人偷偷拿到一點幫助後繼續躲藏。",
+        sees: "祂看見的不是問題個案，而是女兒、兒子。祂叫人出來，不是為了羞辱，而是為了恢復稱呼。",
+        paragraphs: [
+          "馬可福音 5 章連續出現三種人類能力無法處理的狀態：格拉森被鬼附的人、患血漏十二年的女人、睚魯已經死亡的女兒。這三個故事放在一起，不只是要說耶穌很有能力，而是要讓我們看見：耶穌的能力特別在人的系統完全失效之處顯明。格拉森人已經被社群隔離，活得像死人；血漏婦人耗盡錢財、身體、宗教潔淨與社會位置；睚魯的女兒則面對真正的死亡。這些人不是「狀態不錯，只需要一點鼓勵」的人。他們都到了人的方法無法再推進的地方。",
+          "血漏婦人的故事尤其適合自我形象低落的人。她從背後摸耶穌的衣裳，這個動作裡有信心，也有羞恥。她相信耶穌能醫治她，但她不敢正面出現。她想要醫治，卻不想被看見。這很像許多在困境裡的人：不是完全不信，不是完全不想靠近神，而是覺得自己太麻煩、太不乾淨、太不配、太難說明，所以只敢偷偷摸一下，只敢躲在人群裡求一點幫助。",
+          "耶穌停下來問：「誰摸我的衣裳？」這句話很容易被誤會成耶穌要揭發她。但從後面的發展來看，耶穌不是要羞辱她，而是要把她從匿名的狀態中帶回關係裡。她原本想偷到一個神蹟就離開，但耶穌不只要給她醫治，還要給她身分。祂對她說：「女兒，你的信救了你，平平安安地回去吧。」這裡最重要的不是「你的信心很厲害」，而是「女兒」。這是身份語言，不是道德評分。",
+          "耶穌的本質在這裡顯明為：祂不只解決人的問題，祂恢復人的身分。祂不滿足於讓人偷偷拿到一點幫助後繼續躲藏；祂要人知道，自己不是髒的、不是被嫌棄的、不是只能從背後靠近神的人。今天問耶穌：「耶穌，你怎麼看我？」也許我們以為祂看見的是一個麻煩的人、一個信心不夠光明正大的人、一個只能偷偷靠近祂的人。但馬可福音 5 章告訴我們，耶穌看見的不是「問題個案」，而是「女兒」。祂不是把你叫出來讓你難堪，而是讓你知道：你可以不再匿名地活著。"
+        ],
+        prayer: "主啊，我有些地方只敢偷偷帶到你面前。我害怕被看見，也害怕被人知道。但如果你叫我出來，不是為了羞辱我，而是為了稱我為女兒、兒子，求你讓我慢慢相信你的眼光。"
+      },
+      {
+        date: "6/29",
+        week: "一",
+        scripture: "馬可福音 9:14–29",
+        title: "不完整的信，也可以成為禱告",
+        line: "耶穌不是等人的信心純淨無雜質之後才行動；混雜的信心仍然可以向祂呼求。",
+        nature: "耶穌不是只回應完美的信心，祂也回應顫抖、破碎、帶著疑問的信心。",
+        sees: "祂看見你信心裡的害怕、疲憊與失望，卻沒有因此取消你呼求祂的資格。",
+        paragraphs: [
+          "馬可福音 9 章前半段是登山變像，彼得、雅各、約翰看見耶穌榮耀的顯現。但一下山，畫面立刻轉到混亂、爭論、無能與痛苦。一個父親帶著被污靈折磨的孩子來找門徒，門徒卻不能醫治他。這個對比很尖銳：山上是榮耀，山下是人的無能；山上聽見「這是我的愛子」，山下看見一個父親多年無法拯救自己的孩子。",
+          "對正在自我懷疑或懷疑上帝的人來說，這段經文非常真實。這個父親不是冷靜的神學討論者。他不是在問抽象問題：「神為什麼容許苦難存在？」他是在孩子一次又一次被摔倒、被火與水威脅生命的現實裡呼喊。他的信心不是乾淨、穩定、堅強的信心。他對耶穌說：「你若能做什麼，求你憐憫我們，幫助我們。」這句話裡有求助，也有不確定。他不是不想信，而是已經被漫長的痛苦折磨到不敢確定。",
+          "耶穌回應他：「你若能信，在信的人，凡事都能。」父親立刻喊著說：「我信；求你幫助我的不信。」原文 πιστεύω· βοήθει μου τῇ ἀπιστίᾳ（我信；求你幫助我的不信）是一句非常深的禱告。它不是完美信心的宣言，而是混雜信心的呼求。這個人同時相信，也同時知道自己不信。他沒有假裝自己很屬靈，也沒有因為自己信心不完整就閉嘴離開。他把自己的矛盾帶到耶穌面前。",
+          "這裡顯明耶穌的本質：祂不是只回應完美的信心。祂也回應那種顫抖的、破碎的、帶著疑問的信心。這不是說懷疑本身有多高貴，而是說：懷疑沒有取消人向耶穌呼求的資格。耶穌不是等你的信心純淨無雜質之後才行動。今天問耶穌：「耶穌，你怎麼看我？」也許你覺得祂看見的是一個信心不足的人、一個禱告不穩的人、一個明明知道應該相信卻信不太起來的人。但這段經文讓我們看見，耶穌沒有把那位父親趕走。祂接住的不是漂亮的信仰表現，而是真實的呼求。"
+        ],
+        prayer: "主啊，我信，但我也不信。我的信心裡有害怕、有疲憊、有失望。求你不要等我變得堅強才幫助我。求你就在我不完整的信心裡，憐憫我。"
+      },
+      {
+        date: "6/30",
+        week: "二",
+        scripture: "約翰福音 11",
+        title: "耶穌接住哀傷，也面對死亡",
+        line: "耶穌不是冷靜地站在苦難外面宣布答案；祂進入哭泣的人群中，也向死亡發命令。",
+        nature: "祂既接住人的哀傷，也擁有勝過死亡的權柄；祂不是只給情緒支持，也不是只給神學答案。",
+        sees: "祂看見你的質問與眼淚，不急著叫你安靜，也不要求你先表現成熟。",
+        paragraphs: [
+          "約翰福音 11 章最困難的地方，是耶穌明明愛馬大、馬利亞和拉撒路，卻沒有立刻前去。經文甚至說，耶穌聽見拉撒路病了，就在所居之地仍住了兩天。這對正在痛苦中的人來說，是很難接受的。因為我們常常不是懷疑神有沒有能力，而是懷疑：如果祂愛我，為什麼祂不早點來？如果祂聽見了，為什麼祂好像沒有行動？",
+          "馬大和馬利亞見到耶穌時，都說了同一句話：「主啊，你若早在這裡，我兄弟必不死。」這句話不只是信心宣告，也帶著哀傷和質問。她們仍然稱祂為主，仍然相信祂與神的關係，但她們也把真正的痛帶到祂面前。這點很重要。聖經沒有把真實的哀傷修剪成禮貌的宗教語言。她們沒有說：「主啊，我完全沒有問題，我知道你一切都美好。」她們說的是：「你若早在這裡……」",
+          "耶穌怎麼回應？祂沒有先糾正她們的語氣，沒有先解釋自己的延遲，也沒有先上一堂神學課。經文說：耶穌哭了。ἐδάκρυσεν（流淚）這個動詞很短，卻很重。耶穌不是不知道自己即將叫拉撒路復活，但祂仍然哭。這表示祂的復活權柄不會取消祂對死亡與哀傷的真實感受。祂不是冷靜地站在苦難外面宣布答案；祂進入哭泣的人群中，與他們一同面對死亡的重量。",
+          "但這章也不能只停在「耶穌懂我的情緒」。約翰福音 11 章的終點是拉撒路出來。耶穌不只陪人哭，祂也向死亡發命令。這章顯明耶穌的本質是：祂既接住人的哀傷，也擁有勝過死亡的權柄。祂不是只給情緒支持，也不是只給神學答案；祂親自站在死亡面前，呼喚生命出來。今天問耶穌：「耶穌，你怎麼看我？」也許你正在心裡說：「主啊，你若早一點……事情就不會這樣。」這句話不一定是不信。它可能是關係中的痛，是仍然把問題帶到耶穌面前的呼喊。耶穌看見你的質問，也看見你的眼淚。祂不急著叫你安靜，不急著叫你表現成熟。"
+        ],
+        prayer: "主啊，我不明白你為什麼延遲。我甚至覺得你若早一點來，事情就不會變成這樣。但我把這句話帶到你面前。求你讓我知道，你不是冷漠地缺席；你是會流淚、也能呼喚生命的主。"
+      },
+      {
+        date: "7/1",
+        week: "三",
+        scripture: "馬太福音 12:1–21",
+        title: "壓傷的蘆葦，祂不折斷",
+        line: "福音不是否認你的脆弱，而是宣告：耶穌面對脆弱之物的姿態，不是加速毀壞。",
+        nature: "耶穌揭露人如何用宗教語言扭曲神旨意；祂以憐恤承接快斷、快熄的人。",
+        sees: "祂看見你不是不想活、不是不想信，而是已經快斷、快滅；祂不會補上一腳。",
+        paragraphs: [
+          "馬太福音 12 章一開始，是門徒在安息日掐麥穗吃。法利賽人看見後，立刻指控他們違反安息日。這個場景很重要，因為它不是單純討論「規定能不能破例」。它揭露了一種宗教系統的問題：當宗教秩序不再服事生命，反而開始壓迫飢餓、疲憊、軟弱的人，它就已經偏離神的心意。耶穌引用何西阿書：「我喜愛憐恤，不喜愛祭祀。」這不是說敬拜、律法、秩序都不重要，而是說：若宗教實踐失去憐憫，它就會變成碾壓人的機器。",
+          "接著耶穌醫治一個枯乾一隻手的人。法利賽人問：「安息日治病可以不可以？」他們的問題看似敬虔，實際上已經把人變成測試耶穌的工具。那個手枯乾的人站在中間，但他的痛苦沒有真正被看見。宗教領袖在意的是規則邊界，耶穌在意的是這個人能否被恢復。這就是耶穌本質的顯明：祂不是破壞神旨意的人，祂是揭露人如何用宗教語言扭曲神旨意的人。",
+          "馬太接著引用以賽亞書 42 章來解釋耶穌：「壓傷的蘆葦，他不折斷；將殘的燈火，他不吹滅。」這兩個意象非常適合低自我形象的人。壓傷的蘆葦不是挺直有力的蘆葦；將殘的燈火不是明亮穩定的火焰。它們都處在快要不行的狀態。耶穌面對這種狀態的方式，不是要求它立刻站好、立刻亮起來、立刻證明自己還有用。經文說的是：祂不折斷，祂不吹滅。",
+          "這裡的安慰不是「你其實很強」。有時候，人真的不強；有時候，人真的快斷了、快熄了。聖經沒有假裝壓傷不是壓傷，將殘不是將殘。真正的福音不是否認你的脆弱，而是宣告：耶穌面對脆弱之物的姿態，不是加速毀壞，而是保守、承接、恢復。今天問耶穌：「耶穌，你怎麼看我？」也許你覺得自己已經很不堪，很容易被一句話壓垮，很難再承受要求。你可能連「要剛強壯膽」都聽得很累，因為那聽起來又像另一個你做不到的命令。馬太福音 12 章讓你先不用急著剛強。先看耶穌怎樣面對快斷、快熄的人。"
+        ],
+        prayer: "主啊，我不想假裝自己很強。我裡面有些地方已經壓傷，有些盼望快要熄滅。求你讓我認識你不是補上一腳的主，不是吹滅最後火光的主。求你用你的憐恤保守我。"
+      },
+      {
+        date: "7/2",
+        week: "四",
+        scripture: "路加福音 24:13–35",
+        title: "盼望成了過去式，耶穌仍然同行",
+        line: "復活的主能夠陪你走一段你還沒有認出祂的路；同在先於解釋，解釋先於認出。",
+        nature: "耶穌不是只站在終點等人回來；祂在失望者離開的路上靠近、同行、聆聽、開啟。",
+        sees: "祂看見你是正在離開的人、盼望成了過去式的人，卻仍然願意走在你旁邊。",
+        paragraphs: [
+          "路加福音 24 章的以馬忤斯路上，有兩個門徒正在離開耶路撒冷。他們不是沒有聽過耶穌，也不是完全不知道發生了什麼。他們知道耶穌是大能的先知，知道祂被釘十字架，也聽見婦女說墳墓空了。但他們仍然走在離開的路上。這很像很多困境中的人：不是沒有信仰資訊，不是沒有聽過正確答案，而是內在的盼望已經斷了。",
+          "他們說：「我們素來所盼望，要贖以色列民的就是他。」這句話的語氣很沉重。ἠλπίζομεν（我們曾經盼望）是過去式。盼望不是正在燃燒，而是已經成為過去。他們曾經以為耶穌會帶來拯救，曾經以為故事會往另一個方向發展，但十字架讓他們的盼望崩塌。對正在懷疑上帝的人來說，這句話很真實：「我曾經相信神會這樣帶領，但現在我不知道了。」",
+          "復活的耶穌怎麼對待他們？祂沒有立刻顯明身分，沒有立刻說：「你們怎麼這麼小信？」祂先靠近，與他們同行，問他們在談論什麼。這個順序非常重要：同在先於解釋。耶穌先讓他們把失望的版本說出來，讓他們說出自己的困惑、破碎與盼望的終止。然後，耶穌才從摩西和眾先知起，向他們講解聖經。解釋很重要，但解釋不是第一步。第一步是復活的主走在他們旁邊。",
+          "後來他們在擘餅時認出耶穌。這也很重要。他們不是先理解一切才遇見主，而是在同行、聽道、接待、擘餅的過程中，眼睛漸漸被打開。這對靈性低谷中的人是一個很大的釋放：你不必一次就恢復熱情，也不必立刻把所有神學問題想通。復活的主能夠陪你走一段你還沒有認出祂的路。今天問耶穌：「耶穌，你怎麼看我？」也許你覺得自己是正在離開的人，是盼望已經變成過去式的人，是雖然聽過很多道理卻還是冷掉的人。但路加福音 24 章告訴我們，耶穌不是只站在終點等你回來。祂會走在你旁邊，甚至在你還認不出祂時，已經與你同行。"
+        ],
+        prayer: "主啊，我曾經盼望，但現在我的盼望好像成了過去式。我不確定你在哪裡，也不確定我還能不能像以前那樣相信。求你在我還認不出你的路上，仍然與我同行。求你慢慢打開我的眼睛。"
+      },
+      {
+        date: "7/3",
+        week: "五",
+        scripture: "約翰福音 21",
+        title: "失敗是事實，但不是身分",
+        line: "耶穌不是否認你的失敗；祂是在復活之後重新定義你。",
+        nature: "耶穌是復活的主，也是恢復失敗者的主；祂處理失敗的方式不是清算，而是恢復。",
+        sees: "祂看見你的否認、逃走與失敗，卻不讓它們成為你最後的名字。",
+        paragraphs: [
+          "約翰福音 21 章發生在復活之後。彼得已經三次否認耶穌。這不是小失誤，而是在最關鍵的時刻否認與主的關係。如果從人的角度來看，彼得應該已經失去資格。曾經誇口說願意為主捨命的人，最後卻說：「我不認得他。」這種失敗很深，因為它不只是做錯事，而是背叛了自己曾經以為最真實的愛。",
+          "但約翰 21 章的畫面非常具體：復活的耶穌站在岸上，為門徒預備炭火、魚和餅。這個細節不能跳過。耶穌不是以審判者的姿態出現，先要求彼得交代當晚的失敗。祂先預備早餐。復活主的榮耀不是抽離肉身、抽離日常、抽離人的疲憊，而是在岸邊、炭火旁、食物中臨到門徒。這表示耶穌恢復人的方式，不是先用羞辱逼人認錯，而是先重新建立同在與供應。",
+          "吃完早飯後，耶穌三次問彼得：「你愛我嗎？」這三次明顯對應彼得三次否認。但耶穌沒有直接說：「你那天晚上為什麼否認我？」祂也沒有要求彼得先寫悔過書。祂問的是關係：「你愛我嗎？」然後給的是託付：「餵養我的羊。」這不是把失敗當作沒發生。相反，耶穌非常具體地處理失敗。但祂處理失敗的方式，不是清算，而是恢復；不是把彼得永遠固定在否認者的位置上，而是重新把他放回牧養的呼召裡。",
+          "這章顯明耶穌的本質：祂是復活的主，也是恢復失敗者的主。祂知道彼得的否認，卻不讓否認成為彼得最後的名字。失敗是事實，但不是身分。這句話對自我形象低落的人非常重要。很多人不是不知道自己失敗，而是以為自己只能被失敗定義。耶穌不是否認你的失敗；祂是在復活之後重新定義你。今天問耶穌：「耶穌，你怎麼看我？」也許你覺得祂看見的是一個曾經說愛祂卻做不到的人，一個關鍵時刻逃走的人，一個不配再被託付的人。但約翰福音 21 章告訴我們，耶穌看見你的失敗，卻也看見祂仍然能在你身上恢復的呼召。祂不是只赦免你，讓你停在原地；祂也重新呼召你，讓你在恩典中往前走。"
+        ],
+        prayer: "主啊，我承認有些失敗是真的。我不能假裝沒有發生，也不能靠自己把它洗掉。但求你讓我知道，失敗不是你給我的最後名字。你若仍然問我「你愛我嗎」，求你也恢復我，使我在你的恩典裡重新回應你。"
+      }
+    ];
+
+    const nav = document.getElementById("dayNav");
+    const shell = document.getElementById("pageShell");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const floatTitle = document.getElementById("floatTitle");
+    const prevFloat = document.getElementById("prevFloat");
+    const nextFloat = document.getElementById("nextFloat");
+    const startBtn = document.getElementById("startBtn");
+    const printBtn = document.getElementById("printBtn");
+
+    let current = Number(localStorage.getItem("devotional-day") || 0);
+    let isAnimating = false;
+    const hasGSAP = typeof window.gsap !== "undefined";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderNav() {
+      nav.innerHTML = days.map((day, index) => `
+        <button class="day-pill" type="button" data-index="${index}" aria-current="${index === current}">
+          <strong>${day.date}（${day.week}）</strong>
+          <span>${day.scripture}</span>
+        </button>
+      `).join("");
+      nav.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => goTo(Number(btn.dataset.index)));
+      });
+    }
+
+    const blockLabels = ["經文場景", "人的狀態", "耶穌的動作", "福音焦點", "今日引導"];
+
+    function paragraphBlocks(day) {
+      const blocks = [];
+      day.paragraphs.forEach((paragraph) => {
+        const marker = "今天問耶穌";
+        if (paragraph.includes(marker)) {
+          const [before, after] = paragraph.split(marker);
+          if (before.trim()) blocks.push(before.trim());
+          if (after && after.trim()) blocks.push(marker + after.trim());
+        } else {
+          blocks.push(paragraph);
+        }
+      });
+      return blocks;
+    }
+
+    function blockLabel(index) {
+      return blockLabels[index] || "慢慢讀";
+    }
+
+    function makeCard(day, index) {
+      return `
+        <article class="devotion-card" data-card>
+          <div class="card-inner">
+            <div class="date-row">
+              <div class="date-badge"><span>第 ${index + 1} 天</span><strong>${day.date}（${day.week}）</strong></div>
+              <div class="scripture-chip">${day.scripture}</div>
+            </div>
+            <h2 class="day-title">${day.title}</h2>
+            <p class="one-line">${day.line}</p>
+            <div class="section-grid">
+              <section class="small-card reveal-item">
+                <h3>耶穌的本質</h3>
+                <p>${day.nature}</p>
+              </section>
+              <section class="small-card reveal-item">
+                <h3>耶穌怎麼看我</h3>
+                <p>${day.sees}</p>
+              </section>
+            </div>
+            <div class="content">
+              ${paragraphBlocks(day).map((p, pIndex) => `<section class="reading-block reveal-item"><div class="block-label"><span>${String(pIndex + 1).padStart(2, "0")}</span>${blockLabel(pIndex)}</div><p>${p}</p></section>`).join("")}
+            </div>
+            <div class="quote-box reveal-item">
+              <h3>今日可以這樣禱告</h3>
+              <p>${day.prayer}</p>
+            </div>
+            <div class="pager">
+              <button type="button" data-prev ${index === 0 ? "disabled" : ""}>← 前一天</button>
+              <button type="button" data-next ${index === days.length - 1 ? "disabled" : ""}>下一天 →</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+
+    function centerActiveDayPill(index) {
+      const active = document.querySelector(`.day-pill[data-index="${index}"]`);
+      if (!active) return;
+
+      // 只捲動日期列本身的水平位置。不要用 scrollIntoView，
+      // 因為在手機瀏覽器上，它可能同時改變整頁的垂直捲動，
+      // 造成從前一天切到下一天時，內容卡片頂端被 sticky 日期列吃掉。
+      const targetLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+      nav.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+    }
+
+    function updateMeta(index) {
+      progressText.textContent = `第 ${index + 1} / ${days.length} 天`;
+      progressBar.style.width = `${((index + 1) / days.length) * 100}%`;
+      floatTitle.innerHTML = `<strong>${days[index].date}</strong> ${days[index].scripture}`;
+      prevFloat.disabled = index === 0;
+      nextFloat.disabled = index === days.length - 1;
+      document.querySelectorAll(".day-pill").forEach((btn, i) => {
+        btn.setAttribute("aria-current", i === index ? "true" : "false");
+      });
+      centerActiveDayPill(index);
+      localStorage.setItem("devotional-day", String(index));
+    }
+
+    function renderCard(index, animateDirection = 1) {
+      const day = days[index];
+      shell.innerHTML = makeCard(day, index);
+      shell.querySelector("[data-prev]").addEventListener("click", () => goTo(current - 1));
+      shell.querySelector("[data-next]").addEventListener("click", () => goTo(current + 1));
+      updateMeta(index);
+
+      if (hasGSAP && !reduceMotion) {
+        const card = shell.querySelector("[data-card]");
+        const items = shell.querySelectorAll(".reveal-item");
+        gsap.set(card, { autoAlpha: 0, y: 28, rotationX: animateDirection > 0 ? 4 : -4, scale: 0.985 });
+        gsap.set(items, { autoAlpha: 0, y: 18 });
+        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        tl.to(card, { autoAlpha: 1, y: 0, rotationX: 0, scale: 1, duration: 0.52 })
+          .to(items, { autoAlpha: 1, y: 0, duration: 0.44, stagger: { each: 0.045, from: "start" } }, "-=0.18");
+      }
+
+      document.title = `${day.date} ${day.scripture}｜${day.title}`;
+    }
+
+    function scrollToContentFrameTop() {
+      const stickyNav = document.querySelector(".nav-wrap");
+      const stickyOffset = stickyNav ? Math.ceil(stickyNav.getBoundingClientRect().height) + 18 : 18;
+
+      // 用 pageShell 的位置計算，不用正在做 GSAP transform 的卡片計算。
+      // 卡片進場時會有 y 位移；如果用卡片座標，動畫結束後就會偏移，
+      // 在某些方向切換時看起來像是卡片頂端被吃掉。
+      const jump = () => {
+        const top = shell.getBoundingClientRect().top + window.scrollY - stickyOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+      };
+
+      requestAnimationFrame(() => requestAnimationFrame(jump));
+    }
+
+    function goTo(index) {
+      if (index < 0 || index >= days.length || index === current || isAnimating) return;
+      const direction = index > current ? 1 : -1;
+      if (hasGSAP && !reduceMotion) {
+        isAnimating = true;
+        const oldCard = shell.querySelector("[data-card]");
+        gsap.to(oldCard, {
+          autoAlpha: 0,
+          y: direction > 0 ? -18 : 18,
+          rotationX: direction > 0 ? -3 : 3,
+          scale: 0.985,
+          duration: 0.24,
+          ease: "power2.in",
+          onComplete: () => {
+            current = index;
+            renderCard(index, direction);
+            isAnimating = false;
+            scrollToContentFrameTop();
+          }
+        });
+      } else {
+        current = index;
+        renderCard(index, direction);
+        scrollToContentFrameTop();
+      }
+    }
+
+    function initAnimations() {
+      if (!hasGSAP || reduceMotion) return;
+      gsap.defaults({ duration: 0.6, ease: "power2.out" });
+      const mm = gsap.matchMedia();
+      mm.add({
+        reduceMotion: "(prefers-reduced-motion: reduce)",
+        isDesktop: "(min-width: 860px)"
+      }, (context) => {
+        const { reduceMotion, isDesktop } = context.conditions;
+        if (reduceMotion) return;
+        const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+        intro.from(".eyebrow", { autoAlpha: 0, y: 12, duration: .4 })
+          .from("h1", { autoAlpha: 0, y: 22, duration: .7 }, "-=.1")
+          .from(".hero p", { autoAlpha: 0, y: 16, duration: .5 }, "-=.28")
+          .from(".hero-actions .btn", { autoAlpha: 0, y: 12, stagger: .08, duration: .4 }, "-=.2")
+          .from(".day-pill", { autoAlpha: 0, x: 20, stagger: .035, duration: .42 }, "-=.15")
+          .from(".note-card", { autoAlpha: 0, y: 24, stagger: .09, duration: .52 }, "-=.25");
+
+        if (isDesktop) {
+          gsap.to(".leaf", {
+            y: (i) => [34, -28, 24, -18][i],
+            x: (i) => [12, -8, -14, 10][i],
+            rotation: (i) => [58, 12, 76, -12][i],
+            duration: (i) => [6, 7.5, 8.5, 6.8][i],
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            stagger: .2
+          });
+        }
+      });
+    }
+
+    prevFloat.addEventListener("click", () => goTo(current - 1));
+    nextFloat.addEventListener("click", () => goTo(current + 1));
+    startBtn.addEventListener("click", () => {
+      current = 0;
+      renderCard(0, 1);
+      scrollToContentFrameTop();
+    });
+    printBtn.addEventListener("click", () => window.print());
+
+    renderNav();
+    renderCard(current, 1);
+    initAnimations();
+  </script>
+</body>
+</html>
